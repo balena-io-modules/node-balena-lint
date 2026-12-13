@@ -1,4 +1,16 @@
 - commits:
+    - subject: Update dependency @types/node to v22.20.8
+      hash: 0db6e6f996424fd45b01e34f854fc2647dcb727d
+      body: |
+        Update @types/node from 22.20.7 to 22.20.8
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+  version: 11.1.7
+  title: ""
+  date: 2026-12-13T12:06:13.553Z
+- commits:
     - subject: Update dependency lint-staged to v17.7.0
       hash: 06b640ccf68325277cbc2a802c20c07d045d69d2
       body: |

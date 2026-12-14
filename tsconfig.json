@@ -3,6 +3,8 @@
 		"module": "Node20",
 		"target": "es2024",
 		"strict": true,
+		"erasableSyntaxOnly": true,
+		"rewriteRelativeImportExtensions": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"preserveConstEnums": true,

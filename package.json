@@ -20,12 +20,13 @@
   ],
   "scripts": {
     "build": "tsc -P tsconfig.build.json && npm run lint-fix && npm run lint",
-    "lint": "node ./bin/balena-lint -t tsconfig.json lib/ config/eslint.config.js",
+    "lint": "node ./bin/balena-lint -t tsconfig.json lib/ config/eslint.config.js test/",
     "prepublish": "require-npm4-to-publish",
     "prepublishOnly": "npm run test",
-    "lint-fix": "node ./bin/balena-lint -t tsconfig.json --fix -e ts -e js lib/ config/eslint.config.js",
-    "test": "npm run build && npm run test:typescript",
+    "lint-fix": "node ./bin/balena-lint -t tsconfig.json --fix -e ts -e js lib/ config/eslint.config.js test/",
+    "test": "npm run build && npm run test:typescript && npm run test:node",
     "test:typescript": "node ./bin/balena-lint -t tsconfig.json test/typescript/prettier -i",
+    "test:node": "node --test \"test/*.test.ts\"",
     "prepare": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module"
   },
   "keywords": [
@@ -56,8 +57,10 @@
     "yargs": "^18.0.0"
   },
   "devDependencies": {
+    "@types/chai": "5.2.3",
     "@types/node": "22.20.8",
     "@types/yargs": "17.0.35",
+    "chai": "6.3.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
     "require-npm4-to-publish": "1.0.0"

@@ -1,12 +1,10 @@
 import { defineConfig } from 'eslint/config';
 import eslintReact from '@eslint-react/eslint-plugin';
 import jsdoc from 'eslint-plugin-jsdoc';
-import typescriptEslint from '@typescript-eslint/eslint-plugin';
 import tanstackQuery from '@tanstack/eslint-plugin-query';
 import noOnlyTests from 'eslint-plugin-no-only-tests';
 import chaiFriendly from 'eslint-plugin-chai-friendly';
 import globals from 'globals';
-import tsParser from '@typescript-eslint/parser';
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import tseslint from 'typescript-eslint';
@@ -21,9 +19,7 @@ export default defineConfig(
 	{
 		plugins: {
 			jsdoc,
-			typescriptEslint,
 			'no-only-tests': noOnlyTests,
-			chaiFriendly,
 		},
 		languageOptions: {
 			globals: {
@@ -31,7 +27,7 @@ export default defineConfig(
 				...globals.node,
 			},
 
-			parser: tsParser,
+			parser: tseslint.parser,
 			sourceType: 'module',
 
 			parserOptions: {
@@ -139,7 +135,6 @@ export default defineConfig(
 				'Undefined',
 				'undefined',
 			],
-			'id-match': 'error',
 			indent: 'off',
 			'jsdoc/check-alignment': 'error',
 			'new-parens': 'error',

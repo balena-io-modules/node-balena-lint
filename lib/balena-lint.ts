@@ -99,13 +99,9 @@ const findFiles = async (
 	return files.map((p) => path.join(p));
 };
 
-type ESLintOptions = ESLint.Options & {
-	baseConfig: Linter.Config;
-};
-
 const lintTsFiles = async function (
 	files: string[],
-	config: ESLintOptions,
+	config: ESLint.Options,
 	prettierConfig: prettier.Options | undefined,
 ): Promise<number> {
 	const linter = new ESLint(config);
@@ -168,7 +164,7 @@ const lintTsFiles = async function (
 const runLint = async function (
 	lintConfig: LintConfig,
 	paths: string[],
-	config: ESLintOptions,
+	config: ESLint.Options,
 ) {
 	const scripts = await findFiles(lintConfig.extensions, paths);
 	if (scripts.length === 0) {
@@ -188,7 +184,7 @@ const runLint = async function (
 	process.on('exit', () => process.exit(linterExitCode));
 };
 
-export const lint = async (passedParams: any) => {
+export const lint = async (passedParams: string[]) => {
 	const options = yargs(passedParams)
 		.usage('Usage: balena-lint [options] [...]')
 		.option('f', {
@@ -208,6 +204,9 @@ export const lint = async (passedParams: any) => {
 		.option('e', {
 			describe: 'Override extensions to check, eg "-e js -e jsx"',
 			type: 'string',
+			// Repeated `-e` gives an array; `array: true` would swallow paths.
+			// A bare `-e` gives '', which keeps the defaults
+			coerce: (e: string | string[]): string[] => [e].flat().filter(Boolean),
 		})
 		.option('fix', {
 			describe: 'Attempt to automatically fix lint errors',
@@ -271,8 +270,8 @@ export const lint = async (passedParams: any) => {
 		);
 	}
 
-	if (argv.e) {
-		lintConfiguration.extensions = Array.isArray(argv.e) ? argv.e : [argv.e];
+	if (argv.e != null && argv.e.length > 0) {
+		lintConfiguration.extensions = argv.e;
 	}
 
 	if (argv.p) {
@@ -280,7 +279,7 @@ export const lint = async (passedParams: any) => {
 		process.exit(0);
 	}
 
-	const baseConfig: Linter.Config | Linter.Config[] = await (
+	const baseConfig: Linter.Config[] = await (
 		await import(pathToFileURL(lintConfiguration.configPath).href)
 	).default;
 
@@ -289,7 +288,7 @@ export const lint = async (passedParams: any) => {
 			reportUnusedDisableDirectives: 'error',
 		},
 	};
-	const lintOptions: ESLintOptions = {
+	const lintOptions: ESLint.Options = {
 		baseConfig,
 		fix: argv.fix === true,
 		overrideConfig,
@@ -315,9 +314,7 @@ export const lint = async (passedParams: any) => {
 		};
 	}
 
-	const paths: string[] = argv._.map((element: any) => {
-		return element.toString();
-	});
+	const paths = argv._.map(String);
 
 	await runLint(lintConfiguration, paths, lintOptions);
 };

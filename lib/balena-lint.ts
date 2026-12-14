@@ -221,9 +221,25 @@ export const lint = async (passedParams: any) => {
 		.options('u', {
 			describe: 'Run unused import check',
 			type: 'boolean',
-		});
+		})
+		// Removed in earlier majors but still passed by some consumers
+		.options({
+			typescript: { type: 'boolean', hidden: true },
+			tests: { type: 'boolean', hidden: true },
+			prettier: { type: 'boolean', hidden: true },
+		})
+		.strictOptions();
 
 	const argv = await options.argv;
+
+	const legacyFlags = (['typescript', 'tests', 'prettier'] as const)
+		.filter((flag) => argv[flag] != null)
+		.map((flag) => (argv[flag] === false ? `--no-${flag}` : `--${flag}`));
+	if (legacyFlags.length > 0) {
+		console.error(
+			`Warning: ${legacyFlags.join(', ')} ${legacyFlags.length > 1 ? 'have' : 'has'} no effect and will be rejected in a future major version`,
+		);
+	}
 
 	if (argv._.length < 1 && !argv.p) {
 		options.showHelp();

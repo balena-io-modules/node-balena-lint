@@ -1,4 +1,19 @@
 - commits:
+    - subject: Add a `node:test` suite for the CLI
+      hash: 08034f0935e47e241b0fb1614feca9c29b76ab9d
+      body: |
+        The only test was linting a single fixture, so CLI behaviour (exit
+        codes, prettier checks, `--fix`) wasn't covered. Add `node:test` specs,
+        run with Node's type stripping, that spawn the built CLI against
+        throwaway fixture projects, and lint `test/` with the rest of the repo.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.1.8
+  title: ""
+  date: 2026-12-15T09:04:11.698Z
+- commits:
     - subject: Update dependency @types/node to v22.20.8
       hash: 0db6e6f996424fd45b01e34f854fc2647dcb727d
       body: |

@@ -1,4 +1,21 @@
 - commits:
+    - subject: Document that `-e` replaces the default extensions
+      hash: ecb128335a8cca27834b5bc90023efaa22fc1f33
+      body: |
+        The README said `-e` adds file extensions, but it replaces the default
+        `ts` and `tsx`, so following the example (`-e js -e jsx`) stopped
+        linting TypeScript files in the given directories.
+
+        Say that `-e` replaces the defaults, show an example that keeps `ts`
+        and `tsx`, and fix the typos in that paragraph.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.4
+  title: ""
+  date: 2026-12-16T13:00:24.931Z
+- commits:
     - subject: Reject unknown options
       hash: 1c1c0504602faeafd84bec8bbc88873670ea9bb6
       body: |

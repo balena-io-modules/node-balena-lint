@@ -21,7 +21,6 @@
   "scripts": {
     "build": "tsc -P tsconfig.build.json && npm run lint-fix && npm run lint",
     "lint": "node ./bin/balena-lint -t tsconfig.json lib/ config/eslint.config.js test/",
-    "prepublish": "require-npm4-to-publish",
     "prepublishOnly": "npm run test",
     "lint-fix": "node ./bin/balena-lint -t tsconfig.json --fix -e ts -e js lib/ config/eslint.config.js test/",
     "test": "npm run build && npm run test:typescript && npm run test:node",
@@ -62,8 +61,7 @@
     "@types/yargs": "17.0.35",
     "chai": "6.3.0",
     "husky": "9.1.7",
-    "lint-staged": "17.7.0",
-    "require-npm4-to-publish": "1.0.0"
+    "lint-staged": "17.7.0"
   },
   "versionist": {
     "publishedAt": "2026-12-15T09:04:11.808Z"

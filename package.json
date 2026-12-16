@@ -1,6 +1,6 @@
 {
   "name": "@balena/lint",
-  "version": "11.2.1",
+  "version": "11.2.2",
   "description": "Balena.io eslint & prettier wrapper",
   "type": "module",
   "bin": {
@@ -64,7 +64,7 @@
     "lint-staged": "17.7.0"
   },
   "versionist": {
-    "publishedAt": "2026-12-16T01:47:32.835Z"
+    "publishedAt": "2026-12-16T03:45:01.575Z"
   },
   "engines": {
     "node": "^22.22.2 || >=24.15.0",

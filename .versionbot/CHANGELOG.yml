@@ -1,4 +1,19 @@
 - commits:
+    - subject: Fail when the given paths match no files
+      hash: fff477dd6e4cbfa95ddd3c11d45f321264b1a637
+      body: |
+        When the paths expanded to no files, such as an empty directory or one
+        without files of the selected extensions, ESLint was given an empty
+        list and linted the whole working directory instead. balena-lint now
+        fails with a "No files matching" error naming the paths and extensions.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.2
+  title: ""
+  date: 2026-12-16T03:45:01.477Z
+- commits:
     - subject: Report files prettier can't parse instead of crashing
       hash: de822a627b1467304e66751676de8293f279696c
       body: |

@@ -1,4 +1,20 @@
 - commits:
+    - subject: Lint `.mts` and `.cts` files by default
+      hash: 11b9aefe541390857bbc38407c014ce1ae4c239a
+      body: |
+        Only `.ts` and `.tsx` files were picked up from directory arguments, so
+        `.mts` and `.cts` files were silently skipped.
+
+        Add `mts` and `cts` to the default extensions, so they are now linted
+        and checked with prettier too. `-e` still overrides the defaults.
+      footer:
+        Change-type: minor
+        change-type: minor
+      author: Pagan Gazzard
+  version: 11.2.0
+  title: ""
+  date: 2026-12-16T01:38:32.632Z
+- commits:
     - subject: Remove the `require-npm4-to-publish` prepublish script
       hash: 4b08739454b43d4b2e305a7aa55ba250aa331e92
       body: |

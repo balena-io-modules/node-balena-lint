@@ -21,13 +21,21 @@ const exists = async (filename: string) => {
 
 interface LintConfig {
 	configPath: string;
-	configFileName: string;
+	configFileNames: string[];
 	extensions: string[];
 }
 
 const lintConfiguration: LintConfig = {
 	configPath: path.join(import.meta.dirname, '../config/eslint.config.js'),
-	configFileName: 'eslint.config.js',
+	// The flat config file names ESLint looks for, in its order of precedence
+	configFileNames: [
+		'eslint.config.js',
+		'eslint.config.mjs',
+		'eslint.config.cjs',
+		'eslint.config.ts',
+		'eslint.config.mts',
+		'eslint.config.cts',
+	],
 	extensions: ['ts', 'tsx', 'mts', 'cts'],
 };
 
@@ -57,19 +65,25 @@ const read = async (filepath: string): Promise<string> => {
 	return fs.readFile(realPath, 'utf8');
 };
 
+/**
+ * Walks up from `dir` and returns the first of `names` found, checking
+ * every name in a directory before moving on to its parent
+ */
 const findFile = async (
-	name: string,
+	names: string | string[],
 	dir: string = process.cwd(),
 ): Promise<string | null> => {
-	const filename = path.join(dir, name);
-	if (await exists(filename)) {
-		return filename;
+	for (const name of typeof names === 'string' ? [names] : names) {
+		const filename = path.join(dir, name);
+		if (await exists(filename)) {
+			return filename;
+		}
 	}
 	const parent = path.dirname(dir);
 	if (dir === parent) {
 		return null;
 	}
-	return findFile(name, parent);
+	return findFile(names, parent);
 };
 
 const parseJSON = async (file: string): Promise<object> => {
@@ -303,7 +317,7 @@ export const lint = async (passedParams: any) => {
 		lintOptions.overrideConfigFile ??= true;
 	} else {
 		lintOptions.overrideConfigFile ??=
-			(await findFile(lintConfiguration.configFileName)) ?? true;
+			(await findFile(lintConfiguration.configFileNames)) ?? true;
 	}
 
 	if (argv.t) {

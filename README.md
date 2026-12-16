@@ -7,8 +7,10 @@ Overview
 --------
 
 `@balena/lint` uses balena's `config/eslint.config.js` and `config/.prettierrc`.
-If an `eslint.config.js` is found in the current directory or its parents then
-the config in it will be merged with the default `@balena/lint` one.
+If an ESLint flat config file (`eslint.config.js`, `.mjs`, `.cjs`, `.ts`, `.mts`
+or `.cts`, checked in that order) is found in the current directory or its
+parents then the config in the nearest one will be merged with the default
+`@balena/lint` one. A TypeScript config file needs `jiti` installed, as for ESLint.
 Another way to override the default balena lint rules is by specifying a configuration
 file with the `-f` parameter.
 

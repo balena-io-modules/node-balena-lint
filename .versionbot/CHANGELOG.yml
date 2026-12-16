@@ -1,4 +1,23 @@
 - commits:
+    - subject: Report files prettier can't parse instead of crashing
+      hash: de822a627b1467304e66751676de8293f279696c
+      body: |
+        For a file with a syntax error, ESLint reported the parsing error and
+        then prettier threw, so the run ended with a raw `SyntaxError` and
+        prettier's minified stack trace, and the other files' prettier results
+        were lost.
+
+        Catch prettier's errors per file, so it now prints a one-line error
+        naming the file, fails the run and still checks or formats the other
+        files.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.1
+  title: ""
+  date: 2026-12-16T01:47:32.736Z
+- commits:
     - subject: Lint `.mts` and `.cts` files by default
       hash: 11b9aefe541390857bbc38407c014ce1ae4c239a
       body: |

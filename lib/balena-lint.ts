@@ -120,6 +120,7 @@ const lintTsFiles = async function (
 	}
 
 	const unformattedFiles: string[] = [];
+	let prettierErrors = 0;
 	await Promise.all(
 		files.map(async (file) => {
 			const prettierConfigWithPath: prettier.Options = {
@@ -130,28 +131,36 @@ const lintTsFiles = async function (
 			};
 
 			const source = await read(file);
-			if (config.fix) {
-				const newSource = await prettier.format(source, prettierConfigWithPath);
-				if (source !== newSource) {
-					await fs.writeFile(file, newSource);
+			let newSource: string | undefined;
+			let isPrettified = true;
+			try {
+				if (config.fix) {
+					newSource = await prettier.format(source, prettierConfigWithPath);
+				} else {
+					isPrettified = await prettier.check(source, prettierConfigWithPath);
 				}
-			} else {
-				const isPrettified = await prettier.check(
-					source,
-					prettierConfigWithPath,
+			} catch (err) {
+				// e.g. syntax errors, which ESLint has already reported
+				prettierErrors++;
+				const message = err instanceof Error ? err.message : String(err);
+				console.log(
+					`Error: Prettier could not process ${file}: ${message.split('\n')[0]}`,
 				);
-				if (!isPrettified) {
-					unformattedFiles.push(file);
-					console.log(
-						`Error: File ${file} hasn't been formatted with prettier`,
-					);
-				}
+				return;
+			}
+			if (newSource != null && source !== newSource) {
+				await fs.writeFile(file, newSource);
+			}
+			if (!isPrettified) {
+				unformattedFiles.push(file);
+				console.log(`Error: File ${file} hasn't been formatted with prettier`);
 			}
 		}),
 	);
 
 	return totalResults.some((l) => l.errorCount > 0 || l.fatalErrorCount > 0) ||
-		unformattedFiles.length > 0
+		unformattedFiles.length > 0 ||
+		prettierErrors > 0
 		? 1
 		: 0;
 };

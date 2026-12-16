@@ -14,7 +14,7 @@ file with the `-f` parameter.
 
 ## Files checked
 
-By default`.ts` and `.tsx` files are linted. You can also specify additional file extensions to be parse by using the -e option.
+By default `.ts`, `.tsx`, `.mts` and `.cts` files are linted. You can also specify additional file extensions to be parse by using the -e option.
 Eg: "-e js -e jsx"
 
 ## Prettier

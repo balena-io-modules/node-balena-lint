@@ -28,7 +28,7 @@ interface LintConfig {
 const lintConfiguration: LintConfig = {
 	configPath: path.join(import.meta.dirname, '../config/eslint.config.js'),
 	configFileName: 'eslint.config.js',
-	extensions: ['ts', 'tsx'],
+	extensions: ['ts', 'tsx', 'mts', 'cts'],
 };
 
 const prettierConfigPath = path.join(

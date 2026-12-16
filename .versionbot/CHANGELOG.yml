@@ -1,4 +1,25 @@
 - commits:
+    - subject: Reject unknown options
+      hash: 1c1c0504602faeafd84bec8bbc88873670ea9bb6
+      body: |
+        Unknown options were silently ignored, so a typo such as `--fx` for
+        `--fix` ran a normal lint without fixing anything, and `-x src/` printed
+        the usage because `src/` was taken as the value of `-x`.
+
+        Enable yargs' `strictOptions`, so an unknown option now fails with
+        "Unknown argument". Path arguments are still accepted. The options
+        removed in earlier majors that consumers still pass (`--typescript`,
+        `--tests`, `--no-prettier`) are declared as hidden booleans instead:
+        they no longer swallow the following path, and print a deprecation
+        warning saying they have no effect.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.3
+  title: ""
+  date: 2026-12-16T04:34:10.488Z
+- commits:
     - subject: Fail when the given paths match no files
       hash: fff477dd6e4cbfa95ddd3c11d45f321264b1a637
       body: |

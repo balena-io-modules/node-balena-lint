@@ -171,6 +171,12 @@ const runLint = async function (
 	config: ESLintOptions,
 ) {
 	const scripts = await findFiles(lintConfig.extensions, paths);
+	if (scripts.length === 0) {
+		// ESLint would lint the whole cwd if given no files
+		throw new Error(
+			`No files matching ${paths.join(', ')} with extensions ${lintConfig.extensions.join(', ')}`,
+		);
+	}
 
 	const prettierConfig = (await parseJSON(
 		prettierConfigPath,

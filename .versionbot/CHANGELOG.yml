@@ -1,4 +1,21 @@
 - commits:
+    - subject: Remove the `require-npm4-to-publish` prepublish script
+      hash: 4b08739454b43d4b2e305a7aa55ba250aa331e92
+      body: |
+        `require-npm4-to-publish` exits non-zero only when run by `npm publish`
+        under npm < 4, and exits 0 otherwise. npm >= 7 no longer runs
+        `prepublish` on publish, only on `npm install`/`npm ci`, where the
+        script is a no-op, and `engines.npm` already requires >= 9.8.1.
+
+        Remove the script and its devDependency.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.1.9
+  title: ""
+  date: 2026-12-16T01:26:04.503Z
+- commits:
     - subject: Add a `node:test` suite for the CLI
       hash: 08034f0935e47e241b0fb1614feca9c29b76ab9d
       body: |

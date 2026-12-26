@@ -1,4 +1,16 @@
 - commits:
+    - subject: Update dependency lint-staged to v17.7.1
+      hash: cd433560a28c6e7072ca4061e096dd0d9cb0b381
+      body: |
+        Update lint-staged from 17.7.0 to 17.7.1
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+  version: 11.2.5
+  title: ""
+  date: 2026-12-26T01:11:42.974Z
+- commits:
     - subject: Document that `-e` replaces the default extensions
       hash: ecb128335a8cca27834b5bc90023efaa22fc1f33
       body: |

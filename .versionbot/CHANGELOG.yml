@@ -1,4 +1,22 @@
 - commits:
+    - subject: Type the CLI arguments and ESLint options accurately
+      hash: 4399836fddfca278d573077c8502ff56b85b77d2
+      body: |
+        `lint` took `any`, the local ESLint options type claimed a single
+        `Linter.Config` while the shipped config exports an array, and `-e` was
+        typed as a string although yargs gives an array when it's repeated.
+
+        Take `string[]`, use `ESLint.Options` with the config typed as
+        `Linter.Config[]`, and coerce `-e` to `string[]`, so the casts and
+        runtime array check are no longer needed. No behaviour change.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.6
+  title: ""
+  date: 2026-12-29T00:59:15.257Z
+- commits:
     - subject: Update dependency lint-staged to v17.7.1
       hash: cd433560a28c6e7072ca4061e096dd0d9cb0b381
       body: |

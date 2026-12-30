@@ -1,4 +1,24 @@
 - commits:
+    - subject: Remove unused plugin aliases and the no-op `id-match` rule
+      hash: f6016c3cebe1f2091c34f7974882535d5b4161d9
+      body: |
+        The config registered `@typescript-eslint/eslint-plugin` as
+        `typescriptEslint` and `eslint-plugin-chai-friendly` as `chaiFriendly`,
+        but every rule uses the `@typescript-eslint` and `chai-friendly`
+        namespaces from the recommended configs. `id-match` had no pattern, so
+        it used the default `^.+$` and never reported anything.
+
+        Remove them, take the parser from `typescript-eslint`, and drop the
+        `@typescript-eslint/eslint-plugin` and `@typescript-eslint/parser`
+        dependencies, which `typescript-eslint` already depends on.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.8
+  title: ""
+  date: 2026-12-30T01:13:44.068Z
+- commits:
     - subject: Find `eslint.config.mjs`, `.cjs` and TypeScript project configs
       hash: b1a7fff0561751b4405da9c86b8df1f51bb7eea6
       body: >

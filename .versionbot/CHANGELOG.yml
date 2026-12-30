@@ -1,4 +1,23 @@
 - commits:
+    - subject: Find `eslint.config.mjs`, `.cjs` and TypeScript project configs
+      hash: b1a7fff0561751b4405da9c86b8df1f51bb7eea6
+      body: >
+        Only a project config named `eslint.config.js` was discovered, so a
+
+        project using any other flat config file name supported by ESLint had
+
+        its config silently ignored. balena-lint now looks for every name ESLint
+
+        supports, in ESLint's order, and uses the nearest directory with a
+        match.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Pagan Gazzard
+  version: 11.2.7
+  title: ""
+  date: 2026-12-30T00:05:05.910Z
+- commits:
     - subject: Type the CLI arguments and ESLint options accurately
       hash: 4399836fddfca278d573077c8502ff56b85b77d2
       body: |
